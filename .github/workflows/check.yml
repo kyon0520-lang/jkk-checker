@@ -1,0 +1,22 @@
+name: JKK_Daily_Check
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'  # 15分おきに実行
+  workflow_dispatch:        # 手動で実行するボタンを表示
+
+jobs:
+  run-jkk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Install dependencies
+        run: |
+          pip install requests playwright
+          playwright install chromium
+      - name: Run Script
+        run: python jkk_check.py
